@@ -1,215 +1,157 @@
-# HoYo–Akasha Hub
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarchRun/marchrun/main/assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarchRun/marchrun/main/assets/hero-light.svg">
+    <img src="assets/hero-dark.svg" alt="Marchel Karuna Kwee — Software Engineer" width="100%">
+  </picture>
+</div>
 
-A local Genshin Impact workspace with a Rich terminal interface and a FastAPI dashboard. Public showcase data comes from Enka.Network; build rankings come from Akasha. Optional HoYoLAB cookies enable private daily notes.
+<p align="center">
+  <a href="https://marchelk.vercel.app"><img src="https://img.shields.io/badge/Portfolio-FF9147?style=flat-square&amp;logo=vercel&amp;logoColor=141D2E" alt="Portfolio"></a>
+  <a href="https://linkedin.com/in/marchelkarunakwee/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
+  <a href="https://github.com/MarchRun"><img src="https://img.shields.io/badge/GitHub-24292F?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub"></a>
+  <a href="mailto:marchelk372@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
+  <a href="https://marchelk.vercel.app/content/files/cv.pdf"><img src="https://img.shields.io/badge/CV-5BE49B?style=flat-square&amp;logo=adobeacrobatreader&amp;logoColor=141D2E" alt="Download CV"></a>
+</p>
 
-## Quick start
+<p align="center">
+  <a href="#about">About</a> ·
+  <a href="#tech-stack">Stack</a> ·
+  <a href="#selected-work">Work</a> ·
+  <a href="#experience">Experience</a> ·
+  <a href="#credentials">Credentials</a> ·
+  <a href="#contact">Contact</a>
+</p>
 
-Python 3.11 or newer is required. No Node.js, database, or frontend build step.
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MarchRun/marchrun/main/assets/tech-marquee-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/MarchRun/marchrun/main/assets/tech-marquee-light.svg">
+    <img src="assets/tech-marquee-dark.svg" alt="Go, TypeScript, Next.js, Nuxt, React, NestJS, Node.js, PostgreSQL, MySQL, Supabase, Firebase, Docker, Google Cloud, Git, Figma, Vercel" width="100%">
+  </picture>
+</div>
 
-### Windows / PowerShell
+---
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-.\.venv\Scripts\python cli.py serve
-```
+## About
 
-### Linux / macOS
+I'm a software engineer with a Bachelor's degree in **Informatics Engineering** from **Institut Teknologi Sumatera**. I turn rough ideas into working products — from the first Figma frame to the deployed system.
 
-```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python cli.py serve
-```
+I've built an internal ICT network monitoring system at **Kementerian PPN/Bappenas RI**, a full school information system at **SMB Suvanna Dipa**, and **OceHub**, a centralized SSO platform for my own products. I care about clean interfaces, reliable backends, and shipping things people can actually use.
 
-Open **http://127.0.0.1:8000**. Enter a public UID, or open Settings to save a default UID. The dashboard starts with a genuine empty state; it does not invent player data.
+<sub>Based in Indonesia · Full Stack Engineer · Open to remote roles</sub>
 
-## CLI
+---
 
-Use your virtual environment's Python executable for these commands:
+## Tech Stack
 
-```bash
-python cli.py setup
-python cli.py profile --uid 812345678
-python cli.py showcase --uid 812345678
-python cli.py character 10000046 --uid 812345678
-python cli.py rankings --uid 812345678
-python cli.py notes
-python cli.py status --json
-python cli.py serve --port 8000
-```
+**Frontend** — Next.js · Nuxt · React · Vue · TypeScript · JavaScript · Tailwind CSS · Bootstrap · HTML · CSS
 
-Data commands support `--refresh`, `--json`, and `--no-color`. `--uid` only selects a public account; private notes use the verified bound HoYoLAB account. The `NO_COLOR` environment variable is supported.
+**Backend & Data** — Go · Node.js · NestJS · Express · PHP · Python · C++ · PostgreSQL · MySQL · Supabase · Firebase · Redis
 
-Exit codes: 0 success, 2 configuration/input, 3 authentication, 4 unavailable source, 5 rate limit, 130 interrupted.
+**Tools & Infrastructure** — Git · GitHub · GitLab · Docker · Google Cloud · Linux · Jira · Vercel · Playwright · Vitest · VS Code
 
-## HoYoLAB connection
+<sub>Also working with Figma, Draw.io, Canva, Aseprite, and AI-assisted development workflows.</sub>
 
-1. Open **Settings → HoYoLAB connection**.
-2. Select Overseas or China.
-3. Enter your own `ltuid_v2` and `ltoken_v2` cookie values.
-4. If required by your provider, add `ltmid_v2` or `cookie_token_v2` under additional cookies. Other supported cookie fields can be placed directly in local config.
-5. Save connection, test access, select a bound Genshin account, and save selection.
-6. Open Daily notes.
+---
 
-Cookies are stored in local `config.json` as plaintext, omitted from API reads, and never sent to Enka/Akasha. They are optional. Daily notes are not available for arbitrary public UIDs. The app does not extract browser cookies or change HoYoLAB privacy settings automatically.
+## Selected Work
 
-The `genshin.py` dependency handles region-specific DS signatures. Cookie validity, verification requirements, and provider changes may still affect access. If verification is required, complete it in the official HoYoLAB application/site. Live authenticated integration requires your own credentials and cannot be verified by the bundled offline tests.
+### 01 — OceHub
 
-## Configuration
+<a href="https://oce-hub-web.vercel.app/"><img src="assets/projects/ocehub-cover.png" alt="OceHub admin dashboard" width="100%"></a>
 
-Copy `config.example.json` to `config.json`, or save settings through the UI/CLI. Configuration is relative to the application directory, not the terminal working directory. Saving uses atomic replacement. POSIX file permissions are restricted to the file owner; on Windows, use your user directory's normal access controls.
+A centralized Single Sign-On platform for managing authentication across my web applications — admin dashboard, email verification, password reset, and account recovery.
 
-Supported environment overrides:
+<sub>Full Stack Developer · Nov 2026 — Present · Go · TypeScript · Nuxt · PostgreSQL · Docker</sub>
 
-```text
-HOYO_HUB_UID
-HOYO_HUB_LTUID_V2
-HOYO_HUB_LTOKEN_V2
-HOYO_HUB_HOST
-HOYO_HUB_PORT
-```
+**[Live preview →](https://oce-hub-web.vercel.app/)**
 
-Priority: environment → file → defaults. Environment secrets are not copied to disk when changing settings. Removing credentials in the dashboard clears disk credentials and disables notes; remove environment overrides separately to erase those values.
+### 02 — MariKit
 
-`server.host` accepts loopback, private LAN IPv4 addresses (10/8, 172.16/12, 192.168/16), or a Tailscale IP (100.64.0.0/10). Use an explicit interface address; wildcard and public hosts are rejected. The web API uses same-origin checks and a page-issued CSRF token for mutations.
+<a href="https://mari-kit.vercel.app/"><img src="assets/projects/marikit-cover.png" alt="MariKit browser toolkit" width="100%"></a>
 
-## Preview on another device over Wi-Fi / LAN
+An open-source productivity toolkit for PDFs, metadata removal, QR codes, password generation, and text hashing. Files are processed in the browser and never uploaded.
 
-Find the PC's Wi-Fi or Ethernet IPv4 address with `ipconfig`, then start:
+<sub>Frontend Developer · Oct 2026 — Present · TypeScript · Nuxt · PWA</sub>
 
-```powershell
-.\.venv\Scripts\python cli.py serve --host 192.168.1.6
-```
+**[Live preview →](https://mari-kit.vercel.app/)** · **[Source →](https://github.com/MarchRun/Mari-Kit)**
 
-Replace the example IP with your PC's address. On another device on the same network, open `http://192.168.1.6:8000`. Allow Python through Windows Firewall on private networks if prompted. Tailscale is not required. To persist this, set `server.host` in `config.json` to that IP; update it if the PC's address changes.
+### 03 — SMB Suvanna Dipa
 
-## Remote access over Tailscale
+<a href="https://smbsuvannadipa.com/"><img src="assets/projects/smb-suvanna-dipa-cover.png" alt="SMB Suvanna Dipa student dashboard" width="100%"></a>
 
-An optional way to reach the dashboard from another network. When bound to a Tailscale IP, devices connect over your tailnet and Tailscale traffic is end-to-end encrypted.
+An official portal and information system for a Buddhist Sunday school: role-based access for students, mentors, and administrators, with classes, schedules, materials, attendance, and RFID integration.
 
-1. Install Tailscale on the PC running the hub and on every device you want to use:
-   - Windows: https://tailscale.com/download/windows
-   - Android: Play Store / F-Droid
-   - iOS: App Store
-2. Sign in to the **same account** on every device.
-3. Find this PC's Tailscale IP:
+<sub>Full Stack Developer · Aug 2025 — Aug 2026 · TypeScript · Next.js · PostgreSQL · Supabase · Figma</sub>
 
-   ```powershell
-   tailscale ip -4
-   ```
+**[Live preview →](https://smbsuvannadipa.com/)**
 
-   It looks like `100.x.y.z`.
+### 04 — ITERARY
 
-4. Start the server bound to that address:
+<a href="https://github.com/adityasuhendar/ITERARY"><img src="assets/projects/iterary-cover.png" alt="ITERARY library homepage" width="100%"></a>
 
-   ```powershell
-   .\.venv\Scripts\python cli.py serve --host 100.x.y.z
-   ```
+A cloud-based library management PWA for book discovery, borrowing, and administration at Institut Teknologi Sumatera, deployed in containers with an automated build and release workflow.
 
-   Startup output confirms the URL and whether it is loopback or tailnet-only.
+<sub>Cloud Engineer · Nov 2025 — Dec 2025 · React · Express · MySQL · Redis · Docker · Google Cloud</sub>
 
-5. From the other device open `http://100.x.y.z:8000`.
+**[Source →](https://github.com/adityasuhendar/ITERARY)**
 
-**Optional — persist the host** so plain `cli.py serve` always uses Tailscale:
+<br>
 
-```json
-"server": { "host": "100.x.y.z", "port": 8000, "allowed_hosts": [] }
-```
+<sub>[View all 11 projects on my portfolio →](https://marchelk.vercel.app/work)</sub>
 
-**Optional — MagicDNS name.** If you enable Tailscale MagicDNS and prefer `http://mypc:8000`, add the name to `allowed_hosts`:
+---
 
-```json
-"server": { "host": "100.x.y.z", "port": 8000, "allowed_hosts": ["mypc"] }
-```
+## Experience
 
-The Host allowlist is computed at startup; restart the server after changing it. Requests carrying any other Host header are rejected with `400`.
+**Full Stack Developer** · Sekolah Minggu Buddha Suvanna Dipa  
+<sub>Aug 2025 — Aug 2026</sub>
 
-Use loopback for local access, your private LAN IP for same-network previews, or Tailscale for access over your tailnet.
+- Built a school information system with role-based access for students, mentors, and administrators.
+- Delivered class management, schedules, learning materials, attendance, and reports, integrated with an RFID attendance system.
 
-## Data and caching
+**Backend Developer Intern** · Kementerian PPN/Bappenas RI  
+<sub>Jun 2025 — Jul 2025</sub>
 
-- Enka returns the public character showcase, not the complete inventory.
-- Character, weapon, and set names use cached Enka metadata with a CDN fallback. Equipped artifact piece names are supplemented from genshin-db. Missing translations show descriptive labels rather than raw hash numbers.
-- Character portraits support skill-depot variants and costumes; the overview uses the player's selected profile picture. Visible characters without published build details keep a profile entry explaining the missing details.
-- Akasha rankings include category, assumed weapon, bracket, rank, population, top percentage, and (when available) character level, element, artifact sets, and Crit Value from Akasha's builds endpoint. Matching against the latest showcase is explicitly unverified.
-- Akasha requests are delegated to the system `curl` binary. Cloudflare fingerprints the TLS/HTTP2 handshake and challenges Python's httpx with 403; curl is served JSON. No challenge is solved and no clearance cookie is stored. If `curl` is missing, rankings report `CURL_UNAVAILABLE` while showcase and notes keep working.
-- Artifact Crit Value is computed from artifact substats only.
-- Daily notes include Resin, commissions, expeditions, realm currency, weekly discounts, and transformer information when provided.
-- Missing values remain unavailable rather than becoming zero.
-- Cache defaults: Enka 300 seconds, Akasha 900 seconds, notes 60 seconds. Provider TTL and rate-limit cooldowns take precedence over manual refresh.
-- Cache is bounded and in-memory. CLI and web processes have independent caches. Restarting clears it.
-- Temporary failures can display stale cached results with a warning. Authentication failures do not receive stale-cache fallback.
-- Daily notes auto-refresh only while the browser tab is visible. Countdown timers are computed locally.
-- Daily commission progress combines commissions and claimed/claimable Encounter Points, capped at the daily total. The breakdown distinguishes points ready to claim; stored long-term points do not count until converted.
-- Load account fetches both showcase and enabled Akasha rankings. The same UID changes the action to Refresh data. Rankings have 10-row pagination above and below, compact category buttons with full-detail dialogs, and character icons. Showcase sorting supports both directions. Info buttons work with hover, keyboard focus, or a tap; settings fields have visibility toggles for typed values.
+- Developed backend modules for authentication and automated daily report generation.
+- Designed test cases and followed an Agile SDLC within an institutional development workflow.
 
-## Project map
+**Secretary General** · Keluarga Mahasiswa Buddhis Dhirasena ITERA  
+<sub>Feb 2025 — Feb 2026</sub>
 
-| File | Role |
-|---|---|
-| `config.py` | Validated configuration and atomic persistence |
-| `models.py` | Normalized character, stat, and artifact models |
-| `enka_client.py` | Public Enka/Akasha clients and metadata |
-| `hoyolab_client.py` | HoYoLAB adapter, account verification, notes |
-| `services.py` | Shared orchestration for CLI and web |
-| `cache.py` | Bounded cache, deduplication, stale fallback |
-| `errors.py` | Structured errors |
-| `cli.py` | Rich rendering and commands |
-| `app.py` | FastAPI routes and local dashboard security |
-| `templates/dashboard.html` | Dashboard shell and settings |
-| `static/` | CSS, vanilla JavaScript, locally served font |
-| `tests/test_hub.py` | Offline integration and parser tests |
+- Supported decision-making, coordinated members and external stakeholders, and led communication media strategy.
 
-## Local API
+---
 
-All paths use `/api/v1`:
+## Credentials
 
-```text
-GET    /health
-GET    /status
-GET    /config
-PATCH  /config
-POST   /auth/hoyolab
-DELETE /auth/hoyolab
-POST   /auth/hoyolab/test
-GET    /accounts/hoyolab
-GET    /profile/{uid}
-GET    /showcase/{uid}
-GET    /showcase/{uid}/characters/{character_id}
-GET    /rankings/{uid}
-GET    /notes
-POST   /refresh
-```
+- **Python Essentials 1** — Cisco Networking Academy
+- **Introduction to Cybersecurity** — Cisco Networking Academy
+- **Prompt Engineering untuk Software Developer** — Dicoding
+- **Intro to Software Engineering** — RevoU
+- **Best Game Award** — *Nitro Itera Racing*, Institut Teknologi Sumatera
 
-Mutation requests require the same-origin `Origin` header and `X-CSRF-Token` from the dashboard HTML meta tag. `/refresh` accepts `{ "source": "showcase|rankings|notes", "uid": "..." }`. GET responses never contain saved cookies.
+<sub>Bachelor of Informatics Engineering · Institut Teknologi Sumatera · 2022–2026</sub>
 
-## Tests
+[View all 12 certificates →](https://marchelk.vercel.app/work)
 
-```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-```
+---
 
-Tests use mocked transport and temporary configs, including secret redaction, CSRF, bound-account checks, normalization, cooldowns, and cache deduplication. They do not send credentials or requests to live providers.
+## Contact
 
-## Troubleshooting
+<p align="center">
+  <strong>Let's build something useful.</strong><br>
+  <sub>Open to full-time roles, freelance projects, and good conversations.</sub>
+</p>
 
-- **No characters:** enable public character details in the in-game showcase, then wait for provider cache expiry.
-- **No ranks:** Akasha may not have rankings for this build/account.
-- **Metadata unavailable:** the showcase still works with numeric names; check GitHub connectivity.
-- **Expired cookies:** replace cookies in Settings and test again.
-- **Several game accounts:** use Test / list accounts and select the desired account.
-- **Port occupied:** run `python cli.py serve --port 8001`.
-- **Invalid configuration:** compare your file with `config.example.json`; secrets are deliberately omitted from error messages.
-- **Termux:** not yet verified on Android ARM. Installation may require native build dependencies for Python packages.
+<p align="center">
+  <a href="mailto:marchelk372@gmail.com">Email</a> ·
+  <a href="https://linkedin.com/in/marchelkarunakwee/">LinkedIn</a> ·
+  <a href="https://github.com/MarchRun">GitHub</a> ·
+  <a href="https://marchelk.vercel.app">Portfolio</a>
+</p>
 
-## Sources and assets
-
-- Enka API documentation: https://github.com/EnkaNetwork/API-docs
-- Enka public endpoint: `https://enka.network/api/uid/{uid}/`
-- Akasha adapter endpoint: `https://akasha.cv/api/getCalculationsForUser/{uid}` (observed schema; no stability guarantee)
-- HoYoLAB adapter: https://github.com/thesadru/genshin.py
-- JetBrains Mono font: https://github.com/JetBrains/JetBrainsMono, SIL Open Font License included in `static/fonts/OFL.txt`.
-
-Independent local utility; not affiliated with HoYoverse, Enka.Network, or Akasha System.
+<div align="center">
+  <sub>© 2026 Marchel Karuna Kwee · Designed with intent</sub>
+</div>
